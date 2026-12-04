@@ -1,6 +1,12 @@
 {
   "version": 1,
-  "description": "Agent index for Stories from Arches. Use only status=approved and placement=richtext for CMS rich-text paste.",
+  "description": "Agent index for Stories from Arches. Use only status=approved and placement=richtext for CMS rich-text paste. Slot bounds: prefer recommendedChars; rewrite on min/max errors (npm run lint-content).",
+  "slotSchema": {
+    "minChars": "Hard floor — empty or shorter is an error; rewrite longer.",
+    "recommendedChars": "Authoring target — longer is a warn; prefer rewrite toward this.",
+    "maxChars": "Hard ceiling — longer is an error; rewrite shorter before CMS paste.",
+    "rewriteHint": "Guidance shown when lint fails."
+  },
   "patterns": [
     {
       "id": "segmented-card",
@@ -9,15 +15,15 @@
       "placement": "richtext",
       "concepts": ["choice", "card", "call-to-action", "competency", "learning-item"],
       "slots": [
-        { "name": "title", "maxChars": 50, "repeatable": false },
-        { "name": "titleMeta", "maxChars": 24, "repeatable": false },
-        { "name": "bodyItemLabel", "maxChars": 40, "repeatable": true },
-        { "name": "bodyItemText", "maxChars": 180, "repeatable": true },
-        { "name": "citation", "maxChars": 80, "repeatable": false },
-        { "name": "ctaLabel", "maxChars": 32, "repeatable": false },
-        { "name": "ctaHref", "maxChars": null, "repeatable": false },
-        { "name": "metaLabel", "maxChars": 28, "repeatable": false },
-        { "name": "metaItems", "maxChars": 40, "repeatable": true }
+        { "name": "title", "minChars": 12, "recommendedChars": 40, "maxChars": 50, "repeatable": false, "rewriteHint": "Card header; 1–2 lines" },
+        { "name": "titleMeta", "minChars": 0, "recommendedChars": 16, "maxChars": 24, "repeatable": false, "rewriteHint": "Version or meta under title" },
+        { "name": "bodyItemLabel", "minChars": 4, "recommendedChars": 28, "maxChars": 40, "repeatable": true, "rewriteHint": "Bold lead-in for each body row" },
+        { "name": "bodyItemText", "minChars": 40, "recommendedChars": 140, "maxChars": 180, "repeatable": true, "rewriteHint": "One competency / skill sentence" },
+        { "name": "citation", "minChars": 0, "recommendedChars": 50, "maxChars": 80, "repeatable": false, "rewriteHint": "Source line, italic footer of list" },
+        { "name": "ctaLabel", "minChars": 8, "recommendedChars": 18, "maxChars": 32, "repeatable": false, "rewriteHint": "Verb-led button label" },
+        { "name": "ctaHref", "minChars": null, "recommendedChars": null, "maxChars": null, "repeatable": false },
+        { "name": "metaLabel", "minChars": 0, "recommendedChars": 18, "maxChars": 28, "repeatable": false, "rewriteHint": "Aside label e.g. Learning Domain" },
+        { "name": "metaItems", "minChars": 4, "recommendedChars": 28, "maxChars": 40, "repeatable": true, "rewriteHint": "Pipe/comma meta tags" }
       ],
       "requiresJs": false,
       "html": "patterns/segmented-card/segmented-card.html",
@@ -33,12 +39,12 @@
       "placement": "richtext",
       "concepts": ["lockup", "photo", "feature", "program", "media-with-text"],
       "slots": [
-        { "name": "imageSrc", "maxChars": null, "repeatable": false },
-        { "name": "imageAlt", "maxChars": 80, "repeatable": false },
-        { "name": "title", "maxChars": 50, "repeatable": false },
-        { "name": "body", "maxChars": 280, "repeatable": false },
-        { "name": "linkLabel", "maxChars": 32, "repeatable": false },
-        { "name": "linkHref", "maxChars": null, "repeatable": false }
+        { "name": "imageSrc", "minChars": null, "recommendedChars": null, "maxChars": null, "repeatable": false },
+        { "name": "imageAlt", "minChars": 8, "recommendedChars": 50, "maxChars": 80, "repeatable": false, "rewriteHint": "Describe the image, not the marketing headline" },
+        { "name": "title", "minChars": 12, "recommendedChars": 40, "maxChars": 50, "repeatable": false, "rewriteHint": "Program or feature name" },
+        { "name": "body", "minChars": 80, "recommendedChars": 200, "maxChars": 280, "repeatable": false, "rewriteHint": "Short supporting paragraph" },
+        { "name": "linkLabel", "minChars": 8, "recommendedChars": 18, "maxChars": 32, "repeatable": false, "rewriteHint": "Text link label" },
+        { "name": "linkHref", "minChars": null, "recommendedChars": null, "maxChars": null, "repeatable": false }
       ],
       "requiresJs": false,
       "html": "patterns/photo-text-lockup/photo-text-lockup.html",
@@ -54,9 +60,9 @@
       "placement": "richtext",
       "concepts": ["cta", "button", "action", "sign-up", "learn-more"],
       "slots": [
-        { "name": "label", "maxChars": 32, "repeatable": true },
-        { "name": "href", "maxChars": null, "repeatable": true },
-        { "name": "variant", "maxChars": 24, "repeatable": true }
+        { "name": "label", "minChars": 8, "recommendedChars": 18, "maxChars": 32, "repeatable": true, "rewriteHint": "Verb-led CTA label" },
+        { "name": "href", "minChars": null, "recommendedChars": null, "maxChars": null, "repeatable": true },
+        { "name": "variant", "minChars": 0, "recommendedChars": 12, "maxChars": 24, "repeatable": true, "rewriteHint": "btn-primary | btn-shade | btn-outline-shade" }
       ],
       "requiresJs": false,
       "html": "patterns/button-cta/button-cta.html",
@@ -72,8 +78,8 @@
       "placement": "richtext",
       "concepts": ["quote", "testimonial", "voice", "citation"],
       "slots": [
-        { "name": "quote", "maxChars": 250, "repeatable": false },
-        { "name": "attribution", "maxChars": 60, "repeatable": false }
+        { "name": "quote", "minChars": 60, "recommendedChars": 180, "maxChars": 250, "repeatable": false, "rewriteHint": "Scannable pull quote; no photo" },
+        { "name": "attribution", "minChars": 8, "recommendedChars": 40, "maxChars": 60, "repeatable": false, "rewriteHint": "Name, credentials" }
       ],
       "requiresJs": false,
       "html": "patterns/scannable-quote/scannable-quote.html",
@@ -83,23 +89,89 @@
       }
     },
     {
-      "id": "follow-up-cta-beveled",
-      "title": "Follow-Up CTA Beveled Card",
+      "id": "follow-up-cta",
+      "title": "Follow-Up CTA",
       "status": "approved",
       "placement": "richtext",
       "concepts": ["follow-up", "cta", "callback", "page-end", "engagement"],
       "slots": [
-        { "name": "title", "maxChars": 40, "repeatable": false },
-        { "name": "subtitle", "maxChars": 55, "repeatable": false },
-        { "name": "description", "maxChars": 200, "repeatable": false },
-        { "name": "ctaLabel", "maxChars": 32, "repeatable": false },
-        { "name": "ctaHref", "maxChars": null, "repeatable": false }
+        {
+          "name": "title",
+          "minChars": 12,
+          "recommendedChars": 30,
+          "maxChars": 40,
+          "repeatable": false,
+          "rewriteHint": "Punchy one-line headline; not a full sentence"
+        },
+        {
+          "name": "subtitle",
+          "minChars": 16,
+          "recommendedChars": 40,
+          "maxChars": 55,
+          "repeatable": false,
+          "rewriteHint": "Supporting line under the title"
+        },
+        {
+          "name": "description",
+          "minChars": 80,
+          "recommendedChars": 150,
+          "maxChars": 200,
+          "repeatable": false,
+          "rewriteHint": "2–3 short sentences; one clear next step"
+        },
+        {
+          "name": "ctaLabel",
+          "minChars": 8,
+          "recommendedChars": 18,
+          "maxChars": 32,
+          "repeatable": true,
+          "rewriteHint": "Verb-led button label"
+        },
+        {
+          "name": "ctaHref",
+          "minChars": null,
+          "recommendedChars": null,
+          "maxChars": null,
+          "repeatable": true
+        }
+      ],
+      "variants": [
+        {
+          "id": "basic",
+          "title": "Basic",
+          "default": false,
+          "whenToUse": "Quiet close; no extra surface needed",
+          "html": "patterns/follow-up-cta/follow-up-cta.basic.html",
+          "sources": {
+            "boot_acc": "https://assets.acc.org/Arches/Latest/docs/boot_acc/item-recipes-page-followupcta-basic.html"
+          }
+        },
+        {
+          "id": "beveled",
+          "title": "Beveled card",
+          "default": true,
+          "whenToUse": "Need elevation / page-break attention on a shaded band",
+          "html": "patterns/follow-up-cta/follow-up-cta.beveled.html",
+          "sources": {
+            "boot_acc": "https://assets.acc.org/Arches/Latest/docs/boot_acc/item-recipes-page-followupcta-beveledcard.html"
+          }
+        },
+        {
+          "id": "rule",
+          "title": "Page divider (rule)",
+          "default": false,
+          "whenToUse": "Soft section break with a primary top rule",
+          "html": "patterns/follow-up-cta/follow-up-cta.rule.html",
+          "sources": {
+            "boot_acc": "https://assets.acc.org/Arches/Latest/docs/boot_acc/item-recipes-page-followupcta-pagedivider.html"
+          }
+        }
       ],
       "requiresJs": false,
-      "html": "patterns/follow-up-cta-beveled/follow-up-cta-beveled.html",
+      "html": "patterns/follow-up-cta/follow-up-cta.beveled.html",
       "sources": {
         "boot_acc": "https://assets.acc.org/Arches/Latest/docs/boot_acc/item-recipes-page-followupcta-beveledcard.html",
-        "prototype": "https://github.com/acc-style/PrototypingACCorg/blob/main/_includes/Blocks/FollowUpCTA.html"
+        "prototype": "https://acc-style.github.io/PrototypingACCorg/generators/Follow%20Up%20CTA/"
       }
     },
     {
@@ -109,8 +181,8 @@
       "placement": "richtext",
       "concepts": ["accordion", "disclosure", "secondary-detail", "long-form"],
       "slots": [
-        { "name": "header", "maxChars": 60, "repeatable": false },
-        { "name": "bodyHtml", "maxChars": null, "repeatable": false }
+        { "name": "header", "minChars": 12, "recommendedChars": 40, "maxChars": 60, "repeatable": false, "rewriteHint": "Accordion title; responds to surrounding type" },
+        { "name": "bodyHtml", "minChars": null, "recommendedChars": null, "maxChars": null, "repeatable": false, "rewriteHint": "Rich body; not length-capped" }
       ],
       "requiresJs": true,
       "html": "patterns/accordion/accordion.html",
@@ -126,11 +198,11 @@
       "placement": "richtext",
       "concepts": ["listing", "grid", "features", "linked-descriptions", "icon-text"],
       "slots": [
-        { "name": "sectionTitle", "maxChars": 80, "repeatable": false },
-        { "name": "iconClass", "maxChars": 48, "repeatable": true },
-        { "name": "itemTitle", "maxChars": 50, "repeatable": true },
-        { "name": "itemBody", "maxChars": 140, "repeatable": true },
-        { "name": "itemHref", "maxChars": null, "repeatable": true }
+        { "name": "sectionTitle", "minChars": 12, "recommendedChars": 50, "maxChars": 80, "repeatable": false, "rewriteHint": "Section H2" },
+        { "name": "iconClass", "minChars": 8, "recommendedChars": 24, "maxChars": 48, "repeatable": true, "rewriteHint": "Font Awesome class e.g. fa-graduation-cap" },
+        { "name": "itemTitle", "minChars": 12, "recommendedChars": 36, "maxChars": 50, "repeatable": true, "rewriteHint": "Linked item title" },
+        { "name": "itemBody", "minChars": 40, "recommendedChars": 100, "maxChars": 140, "repeatable": true, "rewriteHint": "One short description" },
+        { "name": "itemHref", "minChars": null, "recommendedChars": null, "maxChars": null, "repeatable": true }
       ],
       "requiresJs": false,
       "html": "patterns/linked-icon-grid/linked-icon-grid.html",

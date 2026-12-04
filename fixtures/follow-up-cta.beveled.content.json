@@ -1,0 +1,11 @@
+{
+  "pattern": "follow-up-cta",
+  "variant": "beveled",
+  "slots": {
+    "title": "Ready for your next ACC step?",
+    "subtitle": "Tools and education for your practice",
+    "description": "Explore membership benefits, education pathways, and clinical tools built for cardiovascular care—then take one clear next step today.",
+    "ctaLabel": ["Start exploring"],
+    "ctaHref": ["#"]
+  }
+}

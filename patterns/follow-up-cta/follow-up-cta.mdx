@@ -1,0 +1,99 @@
+import { Meta, Canvas, Source } from '@storybook/blocks';
+import * as Stories from './follow-up-cta.stories';
+import basicHtml from './follow-up-cta.basic.html?raw';
+import beveledHtml from './follow-up-cta.beveled.html?raw';
+import ruleHtml from './follow-up-cta.rule.html?raw';
+
+<Meta of={Stories} />
+
+# Follow-Up CTA
+
+## Status
+
+`approved`
+
+## Placement
+
+`richtext`
+
+## Concepts
+
+follow-up, cta, callback, page-end, engagement
+
+## When to use
+
+End of a content zone or sub-page when **one primary callback** is warranted. Pick a variant by visual weight:
+
+| Variant | Use when |
+|---------|----------|
+| **Basic** | Quiet close; no extra surface needed |
+| **Beveled card** | Need elevation / page-break attention on a shaded band |
+| **Page divider (rule)** | Soft section break with a primary top rule |
+
+## When not to use
+
+- Mid-journey pages that already have a terminal action.
+- Stacking multiple primary follow-up CTAs on one page.
+
+## Slots
+
+Author and lint against these bounds (`catalog.json`). Prefer **recommended**; rewrite when under **min** or over **max**.
+
+| Slot | Min | Recommended | Max | Repeatable | Rewrite hint |
+|------|-----|-------------|-----|------------|--------------|
+| title | 12 | 30 | 40 | no | Punchy one-line headline; not a sentence |
+| subtitle | 16 | 40 | 55 | no | Supporting line under the title |
+| description | 80 | 150 | 200 | no | 2–3 short sentences; one clear next step |
+| ctaLabel | 8 | 18 | 32 | yes* | Verb-led button label |
+| ctaHref | — | — | — | yes* | Destination URL (not length-checked) |
+
+\*One link → use `expanded-click-area` on that anchor. Two+ links → drop expanded click area; keep buttons in the flex row.
+
+Fill slots in HTML via `data-slot="…"`. Run:
+
+```bash
+npm run lint-content -- --pattern follow-up-cta --variant beveled --file path/to/filled.html
+# or
+npm run lint-content -- --content fixtures/follow-up-cta.beveled.content.json
+```
+
+## Rules
+
+- Root: `data-component="FollowUpCta"` and `data-variant="basic|beveled|rule"`.
+- Single CTA uses `btn btn-primary btn-lg … expanded-click-area` inside `relative isolation_isolate`.
+- Keep Arches utility classes; change slot text and `href` only.
+- After filling, lint slots; on `error` rewrite before CMS paste; on `warn` (outside recommended) prefer a tighter rewrite.
+
+## CMS snippet
+
+### Basic
+
+<Source language="html" code={basicHtml} />
+
+### Beveled card
+
+<Source language="html" code={beveledHtml} />
+
+### Page divider (rule)
+
+<Source language="html" code={ruleHtml} />
+
+## Preview
+
+### Basic
+
+<Canvas of={Stories.Basic} />
+
+### Beveled card
+
+<Canvas of={Stories.Beveled} />
+
+### Page divider (rule)
+
+<Canvas of={Stories.PageDivider} />
+
+## Sources
+
+- boot_acc: [Basic](https://assets.acc.org/Arches/Latest/docs/boot_acc/item-recipes-page-followupcta-basic.html) · [Beveled](https://assets.acc.org/Arches/Latest/docs/boot_acc/item-recipes-page-followupcta-beveledcard.html) · [Page divider](https://assets.acc.org/Arches/Latest/docs/boot_acc/item-recipes-page-followupcta-pagedivider.html)
+- Generator: [Follow Up CTA Builder](https://acc-style.github.io/PrototypingACCorg/generators/Follow%20Up%20CTA/)
+- Block: [FollowUpCTA.html](https://github.com/acc-style/PrototypingACCorg/blob/main/_includes/Blocks/FollowUpCTA.html)

@@ -27,8 +27,8 @@ Index: https://assets.acc.org/Arches/Latest/docs/boot_acc/index.html
 | Half Page Card Light | item-recipes-page-cards-halfpage-light.html | |
 | Third Page Card | item-recipes-page-cards-thirdpage.html | Related to segmented-card |
 | Third Page Card Inset Image | item-recipes-page-cards-thirdpage-insetimage.html | |
-| Follow Up CTA — Basic | item-recipes-page-followupcta-basic.html | |
-| Follow Up CTA — Page Divider | item-recipes-page-followupcta-pagedivider.html | |
+| ~~Follow Up CTA — Basic~~ | storied as `follow-up-cta` variant `basic` | |
+| ~~Follow Up CTA — Page Divider~~ | storied as `follow-up-cta` variant `rule` | |
 | Image-Text Panel with CTA | item-recipes-page-panel-image-text-cta.html | |
 | Image-Text Panel with CTA (Alt) | item-recipes-page-panel-image-text-cta-alt.html | |
 | Small Image-Text Panel with CTA | item-recipes-page-panel-small-image-text-cta.html | |

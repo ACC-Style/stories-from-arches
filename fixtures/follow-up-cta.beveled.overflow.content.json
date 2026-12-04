@@ -1,0 +1,11 @@
+{
+  "pattern": "follow-up-cta",
+  "variant": "beveled",
+  "slots": {
+    "title": "This title is intentionally far too long for a follow-up CTA display headline and must be rewritten",
+    "subtitle": "Short sub",
+    "description": "Too short.",
+    "ctaLabel": ["Go"],
+    "ctaHref": ["#"]
+  }
+}

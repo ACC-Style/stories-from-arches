@@ -23,7 +23,8 @@ Agents and authors fill pattern slots under these rules. Visual CSS is Arches ut
 
 - **No text in images** — headlines, CTAs, and body stay in HTML layered beside or over art.
 - **Alt text** — every meaningful image has an `alt` that describes the image, not the marketing headline.
-- **Slot limits** — respect `maxChars` in the pattern MDX / `catalog.json`.
+- **Slot limits** — respect `minChars` / `recommendedChars` / `maxChars` in `catalog.json` (also shown in MDX). Lint with `npm run lint-content`. Errors → rewrite using `rewriteHint` before CMS paste; warnings → prefer tighter copy toward recommended.
+- **Variants** — when a pattern lists `variants` (e.g. Follow-Up CTA), pick by `whenToUse`; do not invent a hybrid shell.
 
 ## Placement
 

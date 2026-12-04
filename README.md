@@ -16,7 +16,10 @@ Open http://localhost:6006
 ```bash
 npm run build-storybook   # static site → storybook-static/
 npm run check-catalog     # validate catalog.json ↔ pattern files
+npm run lint-content -- --content fixtures/follow-up-cta.beveled.content.json
 ```
+
+Slot bounds live on each pattern in [`catalog.json`](catalog.json) (`minChars` / `recommendedChars` / `maxChars`). Lint filled HTML (`data-slot`) or a slots JSON file; **errors** require a rewrite before CMS paste.
 
 ## For humans
 
@@ -32,8 +35,10 @@ Only patterns with `status: approved` and `placement: richtext` are safe for ric
 1. Read the content document; group concepts (choice, quote, listing, follow-up, …).
 2. Open [`catalog.json`](catalog.json). Use a pattern only when `status` is `approved` and `placement` is `richtext`.
 3. Open that pattern’s MDX for slots, rules, and limits.
-4. Fill slots in the HTML file. Do not invent utility classes.
-5. Return the filled snippet. If `requiresJs` is true, include the IIFE with the HTML.
+4. If the pattern has `variants`, pick one via `whenToUse` and use that HTML file.
+5. Fill slots (`data-slot` when present). Prefer `recommendedChars`; never break `minChars`/`maxChars`.
+6. Run `npm run lint-content` and rewrite on errors.
+7. Return the filled snippet. If `requiresJs` is true, include the IIFE with the HTML.
 
 See [`AGENTS.md`](AGENTS.md) and [`.cursor/skills/compose-snippet/SKILL.md`](.cursor/skills/compose-snippet/SKILL.md).
 
