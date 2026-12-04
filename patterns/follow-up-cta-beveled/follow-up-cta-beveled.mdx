@@ -1,0 +1,58 @@
+import { Meta, Canvas, Source } from '@storybook/blocks';
+import * as Stories from './follow-up-cta-beveled.stories';
+import html from './follow-up-cta-beveled.html?raw';
+
+<Meta of={Stories} />
+
+# Follow-Up CTA — Beveled Card
+
+## Status
+
+`approved`
+
+## Placement
+
+`richtext`
+
+## Concepts
+
+follow-up, cta, callback, page-end, engagement
+
+## When to use
+
+- End of a content zone or sub-page when one primary callback action is warranted.
+- Elevated white card on a shaded band for visual hierarchy.
+
+## When not to use
+
+- Mid-journey pages that already have a terminal action.
+- Stacking multiple primary follow-up CTAs on one page.
+
+## Slots
+
+| Slot | Max | Repeatable |
+|------|-----|------------|
+| title | 40 | no |
+| subtitle | 55 | no |
+| description | 200 | no |
+| ctaLabel | 32 | no |
+| ctaHref | — | no |
+
+## Rules
+
+- Use `label="CTA_follow_up"` and `data-item` hooks as shown.
+- CTA is `btn btn-primary btn-lg expanded-click-area` inside `relative isolation_isolate`.
+- Root carries `data-component="FollowUpCtaBeveled"`.
+
+## CMS snippet
+
+<Source language="html" code={html} />
+
+## Preview
+
+<Canvas of={Stories.Default} />
+
+## Sources
+
+- boot_acc: [Follow Up CTA — Beveled Card](https://assets.acc.org/Arches/Latest/docs/boot_acc/item-recipes-page-followupcta-beveledcard.html)
+- Prototype block: [FollowUpCTA.html](https://github.com/acc-style/PrototypingACCorg/blob/main/_includes/Blocks/FollowUpCTA.html)

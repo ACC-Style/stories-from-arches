@@ -1,0 +1,57 @@
+import { Meta, Canvas, Source } from '@storybook/blocks';
+import * as Stories from './linked-icon-grid.stories';
+import html from './linked-icon-grid.html?raw';
+
+<Meta of={Stories} />
+
+# Linked Icon Grid
+
+## Status
+
+`approved`
+
+## Placement
+
+`richtext`
+
+## Concepts
+
+listing, grid, features, linked-descriptions, icon-text
+
+## When to use
+
+- Three to seven featured linked items with icon, title, and short description.
+- Hub or spoke feature lists where each cell is one destination.
+
+## When not to use
+
+- Fewer than three items (prefer photo-text lockup or small image-text panel).
+- Dense data tables or event listings (use content-list patterns when storied).
+
+## Slots
+
+| Slot | Max | Repeatable |
+|------|-----|------------|
+| sectionTitle | 80 | no |
+| iconClass | — | with item |
+| itemTitle | 50 | yes (3–7) |
+| itemBody | 140 | yes |
+| itemHref | — | yes |
+
+## Rules
+
+- Each item link uses `expanded-click-area not-link` inside `relative isolation_isolate`.
+- Icons from the ACC Font Awesome vocabulary; decorative icons are `aria-hidden="true"`.
+- Root carries `data-component="LinkedIconGrid"`.
+
+## CMS snippet
+
+<Source language="html" code={html} />
+
+## Preview
+
+<Canvas of={Stories.Default} />
+
+## Sources
+
+- boot_acc: [Grid List with Linked Descriptions](https://assets.acc.org/Arches/Latest/docs/boot_acc/item-recipes-gridlist-linkedicontext.html)

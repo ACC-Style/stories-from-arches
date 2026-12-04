@@ -1,0 +1,55 @@
+import { Meta, Canvas, Source } from '@storybook/blocks';
+import * as Stories from './button-cta.stories';
+import html from './button-cta.html?raw';
+
+<Meta of={Stories} />
+
+# Button CTA
+
+## Status
+
+`approved`
+
+## Placement
+
+`richtext`
+
+## Concepts
+
+cta, button, action, sign-up, learn-more
+
+## When to use
+
+- Inline call-to-action buttons inside a rich-text zone (Get Started, Learn More, Subscribe).
+- When the content document specifies a discrete action without a surrounding card or band.
+
+## When not to use
+
+- Full follow-up bands at page end (use Follow-Up CTA Beveled Card).
+- Expanded full-card hit targets (those live on the card patterns).
+
+## Slots
+
+| Slot | Max | Repeatable |
+|------|-----|------------|
+| label | 32 | yes |
+| href | — | yes |
+| variant | primary \| shade \| outline-shade | yes |
+
+## Rules
+
+- Use `btn` with `btn-primary`, `btn-shade`, or `btn-outline-shade`.
+- One primary button per local group when possible.
+- Root carries `data-component="ButtonCta"`.
+
+## CMS snippet
+
+<Source language="html" code={html} />
+
+## Preview
+
+<Canvas of={Stories.Default} />
+
+## Sources
+
+- boot_acc: [Button CTA](https://assets.acc.org/Arches/Latest/docs/boot_acc/item-html-inputs-button-cta.html)

@@ -1,0 +1,59 @@
+import { Meta, Canvas, Source } from '@storybook/blocks';
+import * as Stories from './photo-text-lockup.stories';
+import html from './photo-text-lockup.html?raw';
+
+<Meta of={Stories} />
+
+# Photo Text Lockup
+
+## Status
+
+`approved`
+
+## Placement
+
+`richtext`
+
+## Concepts
+
+lockup, photo, feature, program, media-with-text
+
+## When to use
+
+- Pair a humanizing or branding photo with a short headline, body, and text link.
+- Preferred alternative to baking headlines into images.
+
+## When not to use
+
+- Three or more peer features in a grid (use linked icon grid or card row).
+- Heroes that own the full page mission (placement `page`).
+
+## Slots
+
+| Slot | Max | Repeatable |
+|------|-----|------------|
+| imageSrc | — | no |
+| imageAlt | 80 | no |
+| title | 50 | no |
+| body | 280 | no |
+| linkLabel | 32 | no |
+| linkHref | — | no |
+
+## Rules
+
+- Image is mood/branding only — title and body stay in HTML.
+- Link uses `expanded-click-area-beforeAlt not-link` inside `relative isolation_isolate`.
+- Root carries `data-component="PhotoTextLockup"`.
+
+## CMS snippet
+
+<Source language="html" code={html} />
+
+## Preview
+
+<Canvas of={Stories.Default} />
+
+## Sources
+
+- Gold: [photo-text-lockup.html](https://acc-style.github.io/PrototypingACCorg/ui-gold/photo-text-lockup/) (PrototypingACCorg)
+- Related: [Small Image-Text Panel with CTA](https://assets.acc.org/Arches/Latest/docs/boot_acc/item-recipes-page-panel-small-image-text-cta.html)

@@ -1,0 +1,55 @@
+import { Meta, Canvas, Source } from '@storybook/blocks';
+import * as Stories from './accordion.stories';
+import html from './accordion.html?raw';
+
+<Meta of={Stories} />
+
+# Accordion
+
+## Status
+
+`approved`
+
+## Placement
+
+`richtext`
+
+## Concepts
+
+accordion, disclosure, secondary-detail, long-form
+
+## When to use
+
+- Content that must stay on the page but is **fourth priority** — too long for the main scan path.
+- FAQs or expandable sections inside a rich-text zone.
+
+## When not to use
+
+- Primary narrative the user must see immediately.
+- Navigation or page chrome.
+
+## Slots
+
+| Slot | Max | Repeatable |
+|------|-----|------------|
+| header | 60 | no |
+| bodyHtml | — | no |
+
+## Rules
+
+- Prefer unique `id` values when multiple accordions appear on one page.
+- Ship the vanilla IIFE with the HTML (`requiresJs: true`).
+- Header should allow heading tags that respond to surrounding type.
+- Root carries `data-component="ContentAccordion"`.
+
+## CMS snippet
+
+<Source language="html" code={html} />
+
+## Preview
+
+<Canvas of={Stories.Default} />
+
+## Sources
+
+- boot_acc: [Accordion](https://assets.acc.org/Arches/Latest/docs/boot_acc/item-component-accordion.html)

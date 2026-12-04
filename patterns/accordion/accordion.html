@@ -1,0 +1,75 @@
+<div class="relative" data-component="ContentAccordion" data-role="root">
+  <header
+    id="sfa-accordion-header"
+    class="flex flex_row sticky t_n2 bg_white shadow_overlap-light br_solid br_1 br_black-2 z_2"
+  >
+    <div class="h:bg_primary-5 m_2 c_primary h:c_primary-n2 br_radius">
+      <button
+        type="button"
+        class="flex_none btn p_2 c_inherit-all"
+        aria-expanded="true"
+        aria-controls="sfa-accordion-panel"
+        data-role="toggle"
+      >
+        <span class="fa-stack" aria-hidden="true">
+          <i class="fas fa-minus fa-stack-1x"></i>
+          <i class="fas fa-minus rotate_90 a:rotation fa-stack-1x" data-role="icon-v"></i>
+        </span>
+        <span class="sr-only">Toggle section</span>
+      </button>
+    </div>
+    <div class="font-size_up flex_auto flex flex_row justify_center p-y_2">
+      <div class="flex_auto self_center reading-typography no-margins">
+        <h3 id="sfa-accordion-title">How to prepare for the boards</h3>
+      </div>
+    </div>
+  </header>
+  <main
+    id="sfa-accordion-panel"
+    class="bg_black-_05 br-bl_radius br-br_radius m-x_0 m-x_3:md p_3 p_4:md reading-typography shadow_emboss-light transition_4"
+    role="region"
+    aria-labelledby="sfa-accordion-title"
+    data-role="panel"
+  >
+    <div class="reading-typography">
+      <p>
+        <strong>Pellentesque habitant morbi tristique</strong> senectus et netus et
+        malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae,
+        ultricies eget, tempor sit amet, ante.
+      </p>
+      <h4>Focus areas</h4>
+      <ul>
+        <li>General principles of cardiovascular medicine</li>
+        <li>Arrhythmias and coronary artery disease</li>
+        <li>Heart failure and valvular disease</li>
+      </ul>
+    </div>
+  </main>
+</div>
+<script>
+(function () {
+  var roots = document.querySelectorAll('[data-component="ContentAccordion"]');
+  roots.forEach(function (root) {
+    if (root.getAttribute('data-sfa-bound') === '1') return;
+    root.setAttribute('data-sfa-bound', '1');
+    var toggle = root.querySelector('[data-role="toggle"]');
+    var panel = root.querySelector('[data-role="panel"]');
+    var iconV = root.querySelector('[data-role="icon-v"]');
+    if (!toggle || !panel) return;
+
+    function setOpen(open) {
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.hidden = !open;
+      if (iconV) {
+        iconV.style.opacity = open ? '0' : '1';
+      }
+    }
+
+    setOpen(toggle.getAttribute('aria-expanded') !== 'false');
+    toggle.addEventListener('click', function () {
+      var open = toggle.getAttribute('aria-expanded') !== 'true';
+      setOpen(open);
+    });
+  });
+})();
+</script>

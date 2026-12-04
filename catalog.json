@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "description": "Agent index for Stories from Arches. Use only status=approved and placement=richtext for CMS rich-text paste.",
+  "patterns": [
+    {
+      "id": "segmented-card",
+      "title": "Segmented Card",
+      "status": "approved",
+      "placement": "richtext",
+      "concepts": ["choice", "card", "call-to-action", "competency", "learning-item"],
+      "slots": [
+        { "name": "title", "maxChars": 50, "repeatable": false },
+        { "name": "titleMeta", "maxChars": 24, "repeatable": false },
+        { "name": "bodyItemLabel", "maxChars": 40, "repeatable": true },
+        { "name": "bodyItemText", "maxChars": 180, "repeatable": true },
+        { "name": "citation", "maxChars": 80, "repeatable": false },
+        { "name": "ctaLabel", "maxChars": 32, "repeatable": false },
+        { "name": "ctaHref", "maxChars": null, "repeatable": false },
+        { "name": "metaLabel", "maxChars": 28, "repeatable": false },
+        { "name": "metaItems", "maxChars": 40, "repeatable": true }
+      ],
+      "requiresJs": false,
+      "html": "patterns/segmented-card/segmented-card.html",
+      "sources": {
+        "boot_acc": "https://assets.acc.org/Arches/Latest/docs/boot_acc/item-recipes-page-cards-thirdpage.html",
+        "prototype": "https://acc-style.github.io/PrototypingACCorg/ui-gold/card-segmented/"
+      }
+    },
+    {
+      "id": "photo-text-lockup",
+      "title": "Photo Text Lockup",
+      "status": "approved",
+      "placement": "richtext",
+      "concepts": ["lockup", "photo", "feature", "program", "media-with-text"],
+      "slots": [
+        { "name": "imageSrc", "maxChars": null, "repeatable": false },
+        { "name": "imageAlt", "maxChars": 80, "repeatable": false },
+        { "name": "title", "maxChars": 50, "repeatable": false },
+        { "name": "body", "maxChars": 280, "repeatable": false },
+        { "name": "linkLabel", "maxChars": 32, "repeatable": false },
+        { "name": "linkHref", "maxChars": null, "repeatable": false }
+      ],
+      "requiresJs": false,
+      "html": "patterns/photo-text-lockup/photo-text-lockup.html",
+      "sources": {
+        "boot_acc": "https://assets.acc.org/Arches/Latest/docs/boot_acc/item-recipes-page-panel-small-image-text-cta.html",
+        "prototype": "https://acc-style.github.io/PrototypingACCorg/ui-gold/photo-text-lockup/"
+      }
+    },
+    {
+      "id": "button-cta",
+      "title": "Button CTA",
+      "status": "approved",
+      "placement": "richtext",
+      "concepts": ["cta", "button", "action", "sign-up", "learn-more"],
+      "slots": [
+        { "name": "label", "maxChars": 32, "repeatable": true },
+        { "name": "href", "maxChars": null, "repeatable": true },
+        { "name": "variant", "maxChars": 24, "repeatable": true }
+      ],
+      "requiresJs": false,
+      "html": "patterns/button-cta/button-cta.html",
+      "sources": {
+        "boot_acc": "https://assets.acc.org/Arches/Latest/docs/boot_acc/item-html-inputs-button-cta.html",
+        "prototype": null
+      }
+    },
+    {
+      "id": "scannable-quote",
+      "title": "Scannable Quote",
+      "status": "approved",
+      "placement": "richtext",
+      "concepts": ["quote", "testimonial", "voice", "citation"],
+      "slots": [
+        { "name": "quote", "maxChars": 250, "repeatable": false },
+        { "name": "attribution", "maxChars": 60, "repeatable": false }
+      ],
+      "requiresJs": false,
+      "html": "patterns/scannable-quote/scannable-quote.html",
+      "sources": {
+        "boot_acc": "https://assets.acc.org/Arches/Latest/docs/boot_acc/item-recipes-quote-scannable.html",
+        "prototype": null
+      }
+    },
+    {
+      "id": "follow-up-cta-beveled",
+      "title": "Follow-Up CTA Beveled Card",
+      "status": "approved",
+      "placement": "richtext",
+      "concepts": ["follow-up", "cta", "callback", "page-end", "engagement"],
+      "slots": [
+        { "name": "title", "maxChars": 40, "repeatable": false },
+        { "name": "subtitle", "maxChars": 55, "repeatable": false },
+        { "name": "description", "maxChars": 200, "repeatable": false },
+        { "name": "ctaLabel", "maxChars": 32, "repeatable": false },
+        { "name": "ctaHref", "maxChars": null, "repeatable": false }
+      ],
+      "requiresJs": false,
+      "html": "patterns/follow-up-cta-beveled/follow-up-cta-beveled.html",
+      "sources": {
+        "boot_acc": "https://assets.acc.org/Arches/Latest/docs/boot_acc/item-recipes-page-followupcta-beveledcard.html",
+        "prototype": "https://github.com/acc-style/PrototypingACCorg/blob/main/_includes/Blocks/FollowUpCTA.html"
+      }
+    },
+    {
+      "id": "accordion",
+      "title": "Accordion",
+      "status": "approved",
+      "placement": "richtext",
+      "concepts": ["accordion", "disclosure", "secondary-detail", "long-form"],
+      "slots": [
+        { "name": "header", "maxChars": 60, "repeatable": false },
+        { "name": "bodyHtml", "maxChars": null, "repeatable": false }
+      ],
+      "requiresJs": true,
+      "html": "patterns/accordion/accordion.html",
+      "sources": {
+        "boot_acc": "https://assets.acc.org/Arches/Latest/docs/boot_acc/item-component-accordion.html",
+        "prototype": null
+      }
+    },
+    {
+      "id": "linked-icon-grid",
+      "title": "Linked Icon Grid",
+      "status": "approved",
+      "placement": "richtext",
+      "concepts": ["listing", "grid", "features", "linked-descriptions", "icon-text"],
+      "slots": [
+        { "name": "sectionTitle", "maxChars": 80, "repeatable": false },
+        { "name": "iconClass", "maxChars": 48, "repeatable": true },
+        { "name": "itemTitle", "maxChars": 50, "repeatable": true },
+        { "name": "itemBody", "maxChars": 140, "repeatable": true },
+        { "name": "itemHref", "maxChars": null, "repeatable": true }
+      ],
+      "requiresJs": false,
+      "html": "patterns/linked-icon-grid/linked-icon-grid.html",
+      "sources": {
+        "boot_acc": "https://assets.acc.org/Arches/Latest/docs/boot_acc/item-recipes-gridlist-linkedicontext.html",
+        "prototype": null
+      }
+    }
+  ]
+}

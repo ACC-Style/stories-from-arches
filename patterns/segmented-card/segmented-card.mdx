@@ -1,0 +1,64 @@
+import { Meta, Canvas, Source } from '@storybook/blocks';
+import * as Stories from './segmented-card.stories';
+import html from './segmented-card.html?raw';
+
+<Meta of={Stories} />
+
+# Segmented Card
+
+## Status
+
+`approved`
+
+## Placement
+
+`richtext`
+
+## Concepts
+
+choice, card, call-to-action, competency, learning-item
+
+## When to use
+
+- Present a single choice or learning item with a colored header, body list, primary footer action, and optional meta footer.
+- Content Document landmarks that describe a titled block with a clear next step.
+
+## When not to use
+
+- Multi-item galleries (use a grid / linked icon grid).
+- Page heroes or navigation chrome.
+- Long-form article bodies without a discrete action.
+
+## Slots
+
+| Slot | Max | Repeatable |
+|------|-----|------------|
+| title | 50 | no |
+| titleMeta | 24 | no |
+| bodyItemLabel | 40 | with body |
+| bodyItemText | 180 | yes |
+| citation | 80 | no |
+| ctaLabel | 32 | no |
+| ctaHref | — | no |
+| metaLabel | 28 | no |
+| metaItems | 40 | yes |
+
+## Rules
+
+- Root carries `data-component="SegmentedCard"`.
+- Footer CTA uses `btn btn-shade expanded-click-area` inside `relative isolation_isolate`.
+- Body list uses `reading-typography`.
+- Prefer `isolation_isolate` (not legacy `isolate_isolation`).
+
+## CMS snippet
+
+<Source language="html" code={html} />
+
+## Preview
+
+<Canvas of={Stories.Default} />
+
+## Sources
+
+- Gold: [card-segmented.html](https://acc-style.github.io/PrototypingACCorg/ui-gold/card-segmented/) (PrototypingACCorg)
+- Pattern family: [Third Page Card](https://assets.acc.org/Arches/Latest/docs/boot_acc/item-recipes-page-cards-thirdpage.html)

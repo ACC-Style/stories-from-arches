@@ -1,0 +1,45 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Principles" />
+
+# Approved UI and UX principles
+
+Agents and authors fill pattern slots under these rules. Visual CSS is Arches utilities only.
+
+## Markup
+
+- **Arches utilities only** — compose with `acc_uc` / `acc_boot` classes. Do not invent bespoke CSS in the snippet.
+- **Prose** — wrap readable copy in `reading-typography`; constrain width with `wrapper-container` when the pattern uses it.
+- **CMS hooks** — put `data-component` on the pasteable root; use `data-role` / `data-item` for sub-regions when the pattern defines them.
+- **Headings** — rich-text zones are not a second page. Prefer `h2`–`h4` as the pattern shows. Do not inject a page-level `h1`.
+
+## Interaction
+
+- **Expanded click area** — pair `expanded-click-area` (or `expanded-click-area-beforeAlt`) with `btn`, `not-link`, or `btn-link`, and keep the control inside a `relative` wrapper that bounds the hit zone.
+- **Secondary buttons** — prefer `btn-shade` for default secondary actions unless the pattern documents another variant.
+- **Isolation** — use `isolation_isolate` (not legacy misspellings) when stacked expanded targets must not bleed.
+
+## Content and imagery
+
+- **No text in images** — headlines, CTAs, and body stay in HTML layered beside or over art.
+- **Alt text** — every meaningful image has an `alt` that describes the image, not the marketing headline.
+- **Slot limits** — respect `maxChars` in the pattern MDX / `catalog.json`.
+
+## Placement
+
+| Placement | Meaning | Rich-text paste? |
+|-----------|---------|------------------|
+| `richtext` | In-content block for CMS rich text | Yes, when `approved` |
+| `page` | Page shell, hero, or layout structure | No |
+| `chrome` | Nav, footer, cookie, global chrome | No |
+
+## Color and feedback
+
+- Prefer functional roles (`primary`, `accent`, `shade`) — never hard-code hex.
+- Reserve `alert`, `warning`, `success`, `navigation` for system feedback — not decoration.
+
+## Sources of truth
+
+- [Arches boot_acc](https://assets.acc.org/Arches/Latest/docs/boot_acc/)
+- [PrototypingACCorg](https://acc-style.github.io/PrototypingACCorg/)
+- Pattern HTML files in this repo under `patterns/`

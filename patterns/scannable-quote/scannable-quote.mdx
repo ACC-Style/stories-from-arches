@@ -1,0 +1,54 @@
+import { Meta, Canvas, Source } from '@storybook/blocks';
+import * as Stories from './scannable-quote.stories';
+import html from './scannable-quote.html?raw';
+
+<Meta of={Stories} />
+
+# Scannable Quote
+
+## Status
+
+`approved`
+
+## Placement
+
+`richtext`
+
+## Concepts
+
+quote, testimonial, voice, citation
+
+## When to use
+
+- Member or faculty voice that must stay scannable in the flow of a page.
+- Content that benefits from a human perspective without a photo lockup.
+
+## When not to use
+
+- Quotes that require a portrait (use a decorative / photo quote pattern when storied).
+- Marketing headlines that are not attributed speech.
+
+## Slots
+
+| Slot | Max | Repeatable |
+|------|-----|------------|
+| quote | 250 | no |
+| attribution | 60 | no |
+
+## Rules
+
+- No photo in this pattern — scannability is intentional.
+- Quote and citation stay in HTML.
+- Root carries `data-component="ScannableQuote"`.
+
+## CMS snippet
+
+<Source language="html" code={html} />
+
+## Preview
+
+<Canvas of={Stories.Default} />
+
+## Sources
+
+- boot_acc: [Scannable Quote](https://assets.acc.org/Arches/Latest/docs/boot_acc/item-recipes-quote-scannable.html)

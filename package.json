@@ -1,0 +1,21 @@
+{
+  "name": "stories-from-arches",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Approved Arches UI stories for humans and AI agents — CMS-ready HTML snippets",
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "check-catalog": "node scripts/check-catalog.mjs"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "^8.6.19",
+    "@storybook/addon-essentials": "^8.6.19",
+    "@storybook/blocks": "^8.6.19",
+    "@storybook/html": "^8.6.19",
+    "@storybook/html-vite": "^8.6.19",
+    "storybook": "^8.6.19",
+    "vite": "^6.3.5"
+  }
+}
